@@ -1,10 +1,10 @@
 [package]
 name = "laravel-socialite-providers"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT"
-description = "More social login providers for Laravel Rust (Facebook, LinkedIn, Discord, GitLab, Slack, Twitch, Spotify, Yandex, VKontakte, Azure): a port of SocialiteProviders."
+description = "More social login providers for Laravel Rust (Facebook, LinkedIn, Discord, GitLab, Slack, Twitch, Spotify, Yandex, VKontakte, Azure, X, Telegram): a port of SocialiteProviders and Laravel Socialite's X provider."
 repository = "https://github.com/rivervo/laravel-socialite-providers"
 readme = "README.md"
 keywords = ["laravel", "socialite", "oauth", "social-login", "auth"]
@@ -12,7 +12,7 @@ categories = ["web-programming", "authentication"]
 include = ["src/**", "Cargo.toml", "README.md", "LICENSE.md", "CHANGELOG.md", "rustfmt.toml"]
 
 [features]
-default = ["facebook", "linkedin", "discord", "gitlab", "slack", "twitch", "spotify", "yandex", "vkontakte", "azure"]
+default = ["facebook", "linkedin", "discord", "gitlab", "slack", "twitch", "spotify", "yandex", "vkontakte", "azure", "x", "telegram"]
 ## Facebook (`facebook`).
 facebook = ["dep:hmac", "dep:sha2", "dep:hex"]
 ## LinkedIn with OpenID Connect (`linkedin`).
@@ -33,6 +33,12 @@ yandex = []
 vkontakte = []
 ## Microsoft Azure / Entra ID with a tenant, reading the Graph `/me` profile (`azure`).
 azure = ["dep:url"]
+## X over OAuth 2.0, Laravel Socialite's `twitter-oauth-2` and `x` drivers (`twitter`, `x`).
+x = []
+## Alias of `x`.
+twitter = ["x"]
+## Telegram Login Widget: `providers::telegram` (not a social login driver).
+telegram = ["dep:hmac", "dep:sha2", "dep:hex", "dep:url", "dep:tracing"]
 
 [dependencies]
 laravel-rust = { version = "0.1.4", default-features = false }
@@ -41,6 +47,7 @@ hmac = { version = "0.13", optional = true }
 sha2 = { version = "0.11", optional = true }
 hex = { version = "0.4", optional = true }
 url = { version = "2", optional = true }
+tracing = { version = "0.1", optional = true }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

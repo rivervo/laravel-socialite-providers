@@ -14,10 +14,14 @@ pub mod linkedin;
 pub mod slack;
 #[cfg(feature = "spotify")]
 pub mod spotify;
+#[cfg(feature = "telegram")]
+pub mod telegram;
 #[cfg(feature = "twitch")]
 pub mod twitch;
 #[cfg(feature = "vkontakte")]
 pub mod vkontakte;
+#[cfg(feature = "x")]
+pub mod x;
 #[cfg(feature = "yandex")]
 pub mod yandex;
 

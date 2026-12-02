@@ -24,9 +24,13 @@ pub use crate::providers::linkedin::LinkedIn;
 pub use crate::providers::slack::Slack;
 #[cfg(feature = "spotify")]
 pub use crate::providers::spotify::Spotify;
+#[cfg(feature = "telegram")]
+pub use crate::providers::telegram;
 #[cfg(feature = "twitch")]
 pub use crate::providers::twitch::Twitch;
 #[cfg(feature = "vkontakte")]
 pub use crate::providers::vkontakte::VKontakte;
+#[cfg(feature = "x")]
+pub use crate::providers::x::X;
 #[cfg(feature = "yandex")]
 pub use crate::providers::yandex::Yandex;

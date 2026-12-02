@@ -7,7 +7,8 @@ use laravel::foundation::ServiceProvider;
 /// Registers [`SocialiteProvidersConfig`](crate::SocialiteProvidersConfig) and every provider
 /// whose cargo feature is on with Laravel Rust's social login, under the same names as
 /// SocialiteProviders (`facebook`, `linkedin`, `discord`, `gitlab`, `slack`, `twitch`, `spotify`,
-/// `yandex`, `vkontakte`, `azure`):
+/// `yandex`, `vkontakte`, `azure`, `twitter`, `x`), and the
+/// [`telegram`](crate::providers::telegram) settings:
 ///
 /// ```ignore
 /// Application::configure()
@@ -47,6 +48,10 @@ impl ServiceProvider for SocialiteProvidersServiceProvider {
         social.extend("twitch", crate::Twitch::new);
         #[cfg(feature = "vkontakte")]
         social.extend("vkontakte", crate::VKontakte::new);
+        #[cfg(feature = "x")]
+        social.extend("twitter", |_| crate::X::twitter());
+        #[cfg(feature = "x")]
+        social.extend("x", |_| crate::X::new());
         #[cfg(feature = "yandex")]
         social.extend("yandex", |_| crate::Yandex);
     }

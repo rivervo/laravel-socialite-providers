@@ -14,7 +14,7 @@ use laravel_socialite_providers::{Discord, SocialiteProvidersConfig, SocialitePr
 use serde_json::{Value, json};
 use url::Url;
 
-const PROVIDERS: [&str; 10] = [
+const PROVIDERS: [&str; 12] = [
     "facebook",
     "linkedin",
     "discord",
@@ -25,6 +25,8 @@ const PROVIDERS: [&str; 10] = [
     "yandex",
     "vkontakte",
     "azure",
+    "twitter",
+    "x",
 ];
 
 async fn redirect(Params(provider): Params<Provider>) -> laravel::Result<Redirect> {
@@ -640,6 +642,64 @@ async fn azure() {
         });
     })
     .await;
+}
+
+async fn x_driver(provider: &str, authorize_url: &str, api: &str) {
+    let app = configure().create();
+    app.scope(async || {
+        let user = json!({
+            "id": "2244994945",
+            "name": "X Dev",
+            "username": "XDevelopers",
+            "profile_image_url": "https://pbs.twimg.com/profile_images/xdev.jpg",
+            "confirmed_email": "dev@x.com",
+        });
+        let token_url = format!("{api}/2/oauth2/token");
+        let http = client::fake()
+            .with(token_url.trim_start_matches("https://"), token("x-token"))
+            .with(
+                &format!("{}/2/users/me*", api.trim_start_matches("https://")),
+                json!({ "data": user }),
+            )
+            .prevent_stray_requests();
+
+        login(&app, provider, authorize_url, "users.read users.email tweet.read")
+            .await
+            .assert_ok()
+            .assert_exact_json(json!({
+                "provider": provider,
+                "id": "2244994945",
+                "name": "X Dev",
+                "nickname": "XDevelopers",
+                "email": "dev@x.com",
+                "verified_email": "dev@x.com",
+                "avatar": "https://pbs.twimg.com/profile_images/xdev.jpg",
+                "token": "x-token",
+                "raw": user,
+            }));
+
+        http.assert_sent(|request| exchanged(request, &token_url, provider));
+        http.assert_sent(|request| {
+            request.url() == format!("{api}/2/users/me?user.fields=profile_image_url%2Cconfirmed_email")
+                && request.has_header("authorization", "Bearer x-token")
+        });
+    })
+    .await;
+}
+
+#[tokio::test]
+async fn twitter_oauth_2() {
+    x_driver(
+        "twitter",
+        "https://twitter.com/i/oauth2/authorize",
+        "https://api.twitter.com",
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn x() {
+    x_driver("x", "https://x.com/i/oauth2/authorize", "https://api.x.com").await;
 }
 
 #[test]

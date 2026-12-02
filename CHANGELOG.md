@@ -4,6 +4,13 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## Unreleased
 
+## 0.1.1 — 2026-12-02
+
+### Added
+
+- X over OAuth 2.0 (feature `x`, alias `twitter`), ported from Laravel Socialite v5.33.0: the `twitter` provider (Socialite's `twitter-oauth-2`, `TWITTER_*`, `twitter.com` endpoints) and the `x` provider (Socialite's `x`, `X_*`, `x.com` endpoints).
+- Telegram Login Widget (feature `telegram`), ported from `socialiteproviders/telegram`: `telegram::button()`, `telegram::redirect()`, and `telegram::user()` / `telegram::verify()`, which check the widget's signature and `auth_date` and return a `social::User`. `TELEGRAM_BOT_NAME`, `TELEGRAM_TOKEN`, `TELEGRAM_REDIRECT_URI`.
+
 ## 0.1.0 — 2026-12-02
 
 First release: Facebook, LinkedIn (OpenID), Discord, GitLab, Slack (OpenID), Twitch, Spotify, Yandex, VKontakte and Microsoft Azure, ported from SocialiteProviders at commit `2f88b1c`.
