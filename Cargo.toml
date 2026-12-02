@@ -1,0 +1,47 @@
+[package]
+name = "laravel-socialite-providers"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+description = "More social login providers for Laravel Rust (Facebook, LinkedIn, Discord, GitLab, Slack, Twitch, Spotify, Yandex, VKontakte, Azure): a port of SocialiteProviders."
+repository = "https://github.com/rivervo/laravel-socialite-providers"
+readme = "README.md"
+keywords = ["laravel", "socialite", "oauth", "social-login", "auth"]
+categories = ["web-programming", "authentication"]
+include = ["src/**", "Cargo.toml", "README.md", "LICENSE.md", "CHANGELOG.md", "rustfmt.toml"]
+
+[features]
+default = ["facebook", "linkedin", "discord", "gitlab", "slack", "twitch", "spotify", "yandex", "vkontakte", "azure"]
+## Facebook (`facebook`).
+facebook = ["dep:hmac", "dep:sha2", "dep:hex"]
+## LinkedIn with OpenID Connect (`linkedin`).
+linkedin = []
+## Discord (`discord`).
+discord = []
+## GitLab, gitlab.com or self-hosted (`gitlab`).
+gitlab = []
+## Slack with OpenID Connect (`slack`).
+slack = []
+## Twitch (`twitch`).
+twitch = []
+## Spotify (`spotify`).
+spotify = []
+## Yandex (`yandex`).
+yandex = []
+## VKontakte (`vkontakte`).
+vkontakte = []
+## Microsoft Azure / Entra ID with a tenant, reading the Graph `/me` profile (`azure`).
+azure = ["dep:url"]
+
+[dependencies]
+laravel-rust = { version = "0.1.4", default-features = false }
+serde_json = "1"
+hmac = { version = "0.13", optional = true }
+sha2 = { version = "0.11", optional = true }
+hex = { version = "0.4", optional = true }
+url = { version = "2", optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+url = "2"
