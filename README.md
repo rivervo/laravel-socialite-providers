@@ -183,7 +183,7 @@ cargo test
 
 - **Built on Laravel Rust's social login**, not on Socialite's `AbstractProvider`: the framework sends the client ID and secret in the token request's form, adds PKCE, and keeps the state in the session. Stateless logins, `userFromToken`, `refreshToken` and `getAccessTokenResponse` belong to the framework and are not part of this crate.
 - **Verified email**: PHP has no such concept; here an address is verified only where the provider reports it (table above).
-- **VKontakte has no email**: VK sends the address in the token response, which the framework does not pass to drivers. Planned for 0.2 together with a framework change.
+- **VKontakte has no email**: VK sends the address in the token response, which the framework does not pass to drivers. Planned for a later release together with a framework change.
 - **Slack** is ported in its OpenID Connect mode only. The PHP provider's default mode (`identity.*` user scopes, `oauth.v2.access`, bot scopes) puts the user token under `authed_user` and the scopes in `user_scope`, which the framework's token exchange cannot read.
 - **Discord's `withConsent()`** is per driver, not per request.
 - **Facebook** reads the Graph `/me` profile only; Limited Login ID tokens (`userFromToken` with a nonce) are not ported. `fields()`, `asPopup()`, `reRequest()` and `usingGraphVersion()` are not ported; pass `display`/`auth_type` with `social::provider("facebook").with([..])`.
@@ -191,7 +191,7 @@ cargo test
 - **X's token request**: Socialite sends the client ID and secret with HTTP Basic authentication, which X requires for confidential clients. The framework sends them in the form instead, and a driver can't change that, so a confidential X app may refuse the token exchange. Needs a framework change.
 - **Telegram** adds the `auth_date` age check and returns `403` where PHP throws `InvalidArgumentException` (`500`). Attribute values in the widget tag are HTML-escaped.
 
-## Not yet ported (planned for 0.2)
+## Not yet ported (planned for a later release)
 
 - **Sign in with Apple** (`apple`): Apple returns the callback as a cross-site `POST` (`response_mode=form_post`) that the framework's callback (query string, session cookie) cannot receive, and the client secret is an ES256 JWT generated per request, while the framework sends the static `APPLE_CLIENT_SECRET`. Needs framework support first.
 - **X / Twitter over OAuth 1.0a** (`socialiteproviders/twitter`): the framework's social login runs OAuth 2.0 only; use the `twitter`/`x` OAuth 2.0 providers.
